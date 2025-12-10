@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Registration - EduSense</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --secondary: #06b6d4;
+      --bg: #f0f6ff;
+      --surface: #ffffff;
+      --text-dark: #1a202c;
+      --text-light: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 2px 8px rgba(15,23,42,0.06);
+      --shadow-lg: 0 10px 28px rgba(15,23,42,0.1);
+    }
+
+    body { background: linear-gradient(135deg, var(--bg), #e0f2fe); }
+    
+    .auth-container { max-width: 900px; }
+    .auth-form-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background: var(--surface);
+      min-height: 600px;
+    }
+
+    .form-left {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-left h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .form-left p {
+      font-size: 15px;
+      opacity: 0.9;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .feature-list i {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .form-right {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-right h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .form-right p {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 200ms, box-shadow 200ms;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-register {
+      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 200ms ease;
+      box-shadow: var(--shadow-lg);
+      margin-top: 8px;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(37,99,235,0.25);
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .form-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .auth-form-wrapper {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .form-left {
+        padding: 30px;
+        min-height: 250px;
+      }
+
+      .form-left h2 {
+        font-size: 22px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-right {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="auth-header">
+    <div class="auth-container">
+      <div class="brand">
+        <i class="fas fa-brain"></i>
+        <h1>EduSense</h1>
+      </div>
+      <nav class="auth-nav">
+        <a class="btn-secondary" href="landing.html"><i class="fas fa-home"></i> Home</a>
+        <a class="btn-secondary" href="teacher-login.html"><i class="fas fa-sign-in-alt"></i> Teacher Login</a>
+        <a class="btn-primary" href="register.html"><i class="fas fa-user-graduate"></i> Student Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-container" style="padding: 60px 20px;">
+    <div class="auth-form-wrapper">
+      <div class="form-left">
+        <h2>Join as a Teacher</h2>
+        <p>Get access to powerful tools designed specifically for educators. Track student progress, upload marks, and gain actionable insights in real-time.</p>
+        
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Upload student marks easily</li>
+          <li><i class="fas fa-check"></i> Track class performance</li>
+          <li><i class="fas fa-check"></i> Get AI-powered insights</li>
+          <li><i class="fas fa-check"></i> Generate detailed reports</li>
+          <li><i class="fas fa-check"></i> 24/7 support</li>
+        </ul>
+      </div>
+
+      <div class="form-right">
+        <h1>Register as Teacher</h1>
+        <p>Create your account in just a few steps</p>
+
+        <form id="teacherRegisterForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="firstName" placeholder="Enter your first name" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lastName" placeholder="Enter your last name" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="email" placeholder="your.email@school.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>School/Institution *</label>
+            <input type="text" id="school" placeholder="Enter your school name" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Department *</label>
+              <input type="text" id="department" placeholder="e.g., Science, Mathematics" required>
+            </div>
+            <div class="form-group">
+              <label>Subject(s) *</label>
+              <input type="text" id="subject" placeholder="e.g., Physics, Chemistry" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Experience (Years) *</label>
+            <select id="experience" required>
+              <option value="">Select experience level</option>
+              <option value="0-2">0-2 years</option>
+              <option value="2-5">2-5 years</option>
+              <option value="5-10">5-10 years</option>
+              <option value="10+">10+ years</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Password *</label>
+            <input type="password" id="password" placeholder="Create a strong password" required>
+          </div>
+
+          <div class="form-group">
+            <label>Confirm Password *</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+          </div>
+
+          <button type="submit" class="btn-register"><i class="fas fa-user-plus"></i> Create Teacher Account</button>
+        </form>
+
+        <div class="form-footer">
+          Already have an account? <a href="teacher-login.html">Login here</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="auth-footer" style="margin-top: 80px;">
+    <div class="auth-container">
+      <p style="text-align: center; color: var(--text-light); font-size: 14px;">&copy; <span id="year"></span> EduSense. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('teacherRegisterForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const school = document.getElementById('school').value.trim();
+      const department = document.getElementById('department').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const experience = document.getElementById('experience').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (!firstName || !lastName || !email || !school || !department || !subject || !experience || !password) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+      }
+
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        return;
+      }
+
+      // Register teacher using auth.js helper
+      registerTeacher({
+        name: `${firstName} ${lastName}`,
+        email: email,
+        password: password,
+        school: school,
+        department: department,
+        subject: subject,
+        experience: experience
+      });
+
+      alert('Teacher account created successfully! Redirecting to login...');
+      window.location.href = 'teacher-login.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "edusense",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "validate": "node tools/validate-config.js",
+    "start": "npx http-server -c-1 . -p 3000"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,124 @@
+{
+  "name": "edusense",
+  "version": "1.0.0",
+  "description": "EduSense - Smart Study Management System",
+  "type": "web",
+  "author": "EduSense Team",
+  "license": "MIT",
+  "features": [
+    "Dashboard - Overview of all academic metrics",
+    "Timetable - Weekly class schedule management",
+    "Assignments - Track all assignments and submissions",
+    "Grades - Monitor academic performance",
+    "Subjects - Manage subjects and coursework",
+    "Profile - Personal and account settings"
+  ],
+  "technologies": [
+    "HTML5",
+    "CSS3 with animations",
+    "JavaScript ES6+",
+    "FontAwesome Icons",
+    "Dark Theme"
+  ],
+  "animations": [
+    "slideInLeft",
+    "slideInRight",
+    "fadeIn",
+    "scaleUp",
+    "float",
+    "pulse",
+    "borderAnimation",
+    "shimmer",
+    "slideDown",
+    "rotateIn"
+  ],
+  "colorScheme": {
+    "primary": "#6366f1",
+    "secondary": "#0ea5e9",
+    "success": "#10b981",
+    "warning": "#f97316",
+    "danger": "#ef4444",
+    "background": "#0f172a",
+    "surface": "#1e293b"
+  },
+  "modules": {
+    "dashboard": {
+      "description": "Main overview page with statistics and quick access",
+      "components": [
+        "stat-cards",
+        "schedule-list",
+        "assignment-list",
+        "progress-chart"
+      ]
+    },
+    "timetable": {
+      "description": "Weekly class schedule",
+      "components": [
+        "week-selector",
+        "timetable-grid",
+        "class-cells"
+      ]
+    },
+    "assignments": {
+      "description": "Assignment tracking and management",
+      "components": [
+        "filter-buttons",
+        "assignment-cards",
+        "progress-tracking"
+      ]
+    },
+    "grades": {
+      "description": "Academic performance and grades",
+      "components": [
+        "gpa-display",
+        "subject-grades",
+        "grade-history-table"
+      ]
+    },
+    "subjects": {
+      "description": "Subject management and details",
+      "components": [
+        "subject-cards",
+        "subject-stats",
+        "action-buttons"
+      ]
+    },
+    "profile": {
+      "description": "User profile and account settings",
+      "components": [
+        "profile-header",
+        "personal-info",
+        "account-settings"
+      ]
+    }
+  },
+  "keyboardShortcuts": {
+    "dashboard": "Alt + D",
+    "timetable": "Alt + T",
+    "assignments": "Alt + A",
+    "grades": "Alt + G",
+    "subjects": "Alt + S",
+    "closeMenu": "Escape"
+  },
+  "browser_support": {
+    "chrome": "latest",
+    "firefox": "latest",
+    "safari": "latest",
+    "edge": "latest"
+  },
+  "appName": "EduSense",
+  "version": "1.0.0",
+  "apiBase": "./api",
+  "theme": "dark",
+  "defaultUser": {
+    "name": "John Doe",
+    "role": "student",
+    "id": "student-001"
+  },
+  "features": {
+    "timetable": true,
+    "assignments": true,
+    "grades": true,
+    "notifications": true
+  }
+}

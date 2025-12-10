@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin Login — EduSense</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="auth-header">
+        <div class="auth-container">
+            <div class="brand">
+                <i class="fas fa-crown"></i>
+                <h1>EduSense Admin</h1>
+            </div>
+            <nav class="auth-nav">
+                <a class="btn-secondary" href="landing.html">Back</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card animate-scaleUp">
+            <div class="auth-brand">
+                <i class="fas fa-crown"></i>
+                <h2>Administrator Portal</h2>
+                <p class="muted">Manage system and users</p>
+            </div>
+
+            <form id="adminLoginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="admin@edusense.test" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="••••••••" required>
+                </div>
+
+                <div id="loginError" class="form-error" style="display:none;"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Sign In</button>
+                    <a class="btn-secondary" href="admin-register.html">Create account</a>
+                </div>
+
+                <div class="auth-foot">
+                    <p style="margin:0; font-size:12px; color:var(--text-secondary);">Demo: admin@edusense.test / admin123</p>
+                    <a href="landing.html">Back to EduSense</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="auth-footer">
+        <div class="auth-container">
+            <p>&copy; <span id="year"></span> EduSense — Admin Portal</p>
+            <nav>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="teacher-login.html">Teacher Login</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+        (function(){
+            const form = document.getElementById('adminLoginForm');
+            const errorEl = document.getElementById('loginError');
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                const email = document.getElementById('email').value.trim().toLowerCase();
+                const password = document.getElementById('password').value;
+
+                const res = loginAdmin(email, password);
+                if(!res || !res.ok){
+                    errorEl.style.display='block';
+                    errorEl.textContent = (res && res.msg) ? res.msg : 'Invalid credentials. Try: admin@edusense.test / admin123';
+                    return;
+                }
+                // success -> redirect to admin dashboard
+                window.location.href = 'admin-dashboard.html';
+            });
+
+            // ensure demo admin exists
+            try{
+                const admins = getAdmins();
+                if(admins.length === 0){
+                    const demo = {name:'System Admin', email:'admin@edusense.test', password:'admin123', role:'admin'};
+                    admins.push(demo);
+                    saveAdmins(admins);
+                }
+            }catch(e){ console.warn('Could not ensure demo admin', e); }
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+    </script>
+</body>
+</html>

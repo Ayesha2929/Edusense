@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EduSense — Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #fa709a;
+      --accent: #fee140;
+      --bg: #0f172a;
+      --surface: #1e293b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { background: var(--bg); color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .dashboard-wrapper { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar { background: linear-gradient(180deg, #1a2d4a 0%, #0f172a 100%); border-right: 1px solid rgba(255,255,255,0.1); padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sidebar-brand { padding: 0 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+    .sidebar-brand h1 { font-size: 22px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+    .sidebar-brand p { font-size: 12px; color: #cbd5e1; }
+    .sidebar-nav { padding: 0 8px; }
+    .nav-item { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin: 4px 0; color: #cbd5e1; text-decoration: none; border-radius: 8px; cursor: pointer; transition: all 200ms; border-left: 3px solid transparent; }
+    .nav-item:hover { background: rgba(250, 112, 154, 0.1); color: var(--primary); }
+    .nav-item.active { background: rgba(250, 112, 154, 0.2); color: var(--primary); border-left-color: var(--primary); }
+    .nav-item i { width: 20px; }
+    .main-content { padding: 24px; overflow-y: auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 16px 24px; border-radius: 10px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .top-bar h2 { font-size: 26px; }
+    .user-info { display: flex; align-items: center; gap: 16px; }
+    .btn-logout { background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .btn-logout:hover { background: #dc2626; }
+    .section { display: none; animation: fadeIn 300ms ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .section-title { font-size: 28px; font-weight: 700; margin-bottom: 24px; color: var(--primary); }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); padding: 24px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-left: 4px solid var(--accent); }
+    .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--primary); }
+    .card p { font-size: 14px; color: #cbd5e1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-box { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); padding: 20px; border-radius: 10px; text-align: center; color: white; }
+    .stat-box h4 { font-size: 32px; font-weight: 800; }
+    .stat-box p { font-size: 13px; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1><i class="fas fa-crown"></i> EduSense</h1>
+        <p>Admin Dashboard</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" onclick="switchSection('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a class="nav-item" onclick="switchSection('users')"><i class="fas fa-users"></i> Users</a>
+        <a class="nav-item" onclick="switchSection('schools')"><i class="fas fa-school"></i> Schools</a>
+        <a class="nav-item" onclick="switchSection('reports')"><i class="fas fa-file-alt"></i> Reports</a>
+        <a class="nav-item" onclick="switchSection('settings')"><i class="fas fa-cog"></i> Settings</a>
+        <a class="nav-item" onclick="switchSection('profile')"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <h2>Welcome to Admin Dashboard! 👑</h2>
+        <div class="user-info">
+          <span>{{ username }}</span>
+          <a href="{% url 'logout' %}" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <section class="section active" id="section-dashboard">
+        <h1 class="section-title">📊 System Overview</h1>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <h4>15</h4>
+            <p>Schools</p>
+          </div>
+          <div class="stat-box">
+            <h4>2500</h4>
+            <p>Students</p>
+          </div>
+          <div class="stat-box">
+            <h4>450</h4>
+            <p>Teachers</p>
+          </div>
+          <div class="stat-box">
+            <h4>98%</h4>
+            <p>Uptime</p>
+          </div>
+        </div>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>📚 System Stats</h3>
+            <p>The system is managing 15 schools with 2500+ active students and 450+ teachers.</p>
+          </div>
+          <div class="card">
+            <h3>🔒 Security</h3>
+            <p>All systems are secure and running smoothly. 98% uptime achieved this month.</p>
+          </div>
+          <div class="card">
+            <h3>📊 Analytics</h3>
+            <p>System-wide analytics show consistent user engagement and positive trends.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Users Section -->
+      <section class="section" id="section-users">
+        <h1 class="section-title">👥 User Management</h1>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>Students</h3>
+            <p>Total: 2,500 active students across all schools.</p>
+          </div>
+          <div class="card">
+            <h3>Teachers</h3>
+            <p>Total: 450 active teachers managing classes.</p>
+          </div>
+          <div class="card">
+            <h3>Admins</h3>
+            <p>Total: 25 administrators managing the system.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schools Section -->
+      <section class="section" id="section-schools">
+        <h1 class="section-title">🏫 Schools</h1>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--surface); border-radius: 10px; overflow: hidden;">
+          <thead>
+            <tr style="background: #334155;">
+              <th style="padding: 12px; text-align: left; color: var(--primary);">School Name</th>
+              <th style="padding: 12px; text-align: left; color: var(--primary);">Location</th>
+              <th style="padding: 12px; text-align: left; color: var(--primary);">Students</th>
+              <th style="padding: 12px; text-align: left; color: var(--primary);">Teachers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 12px;">ABC Public School</td>
+              <td style="padding: 12px;">New York</td>
+              <td style="padding: 12px;">250</td>
+              <td style="padding: 12px;">40</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 12px;">XYZ International School</td>
+              <td style="padding: 12px;">Los Angeles</td>
+              <td style="padding: 12px;">300</td>
+              <td style="padding: 12px;">50</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <td style="padding: 12px;">Central High School</td>
+              <td style="padding: 12px;">Chicago</td>
+              <td style="padding: 12px;">280</td>
+              <td style="padding: 12px;">45</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Profile Section -->
+      <section class="section" id="section-profile">
+        <h1 class="section-title">👤 Profile</h1>
+        <div class="cards-grid">
+          <div class="card" style="grid-column: 1 / -1;">
+            <h3>Administrator Information</h3>
+            <table style="width: 100%; margin-top: 16px;">
+              <tr><td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Name:</strong></td><td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">{{ username }}</td></tr>
+              <tr><td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Email:</strong></td><td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">admin@edusense.com</td></tr>
+              <tr><td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Admin ID:</strong></td><td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">ADM-2024-001</td></tr>
+              <tr><td style="padding: 8px 0;"><strong>Join Date:</strong></td><td style="padding: 8px 0;">Jan 01, 2024</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function switchSection(sectionName) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(s => s.classList.remove('active'));
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => item.classList.remove('active'));
+      const targetSection = document.getElementById(`section-${sectionName}`);
+      if (targetSection) targetSection.classList.add('active');
+      event.target.closest('.nav-item').classList.add('active');
+    }
+  </script>
+</body>
+</html>

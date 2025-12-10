@@ -1,0 +1,512 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EduSense — Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-dark: #1e40af;
+      --accent: #06b6d4;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f1f5f9;
+      --text-light: #cbd5e1;
+      --shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+    .dashboard-wrapper { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar { background: linear-gradient(180deg, #1a2d4a 0%, #0f172a 100%); border-right: 1px solid rgba(255,255,255,0.1); padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    
+    .sidebar-brand { padding: 0 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+    .sidebar-brand h1 { font-size: 22px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .sidebar-brand p { font-size: 12px; color: var(--text-light); }
+
+    .sidebar-nav { padding: 0 8px; }
+    .nav-item { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin: 4px 0; color: var(--text-light); text-decoration: none; border-radius: 8px; cursor: pointer; transition: all 200ms; border-left: 3px solid transparent; }
+    .nav-item:hover { background: rgba(37,99,235,0.1); color: var(--primary-light); }
+    .nav-item.active { background: rgba(37,99,235,0.2); color: var(--primary); border-left-color: var(--primary); }
+    .nav-item i { width: 20px; text-align: center; }
+
+    /* Main Content */
+    .main-content { padding: 24px; overflow-y: auto; }
+    
+    .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 16px 24px; border-radius: 10px; margin-bottom: 24px; box-shadow: var(--shadow); }
+    .top-bar h2 { font-size: 26px; font-weight: 700; }
+    .user-info { display: flex; align-items: center; gap: 16px; }
+    .user-info span { font-size: 14px; color: var(--text-light); }
+    .btn-logout { background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; transition: all 200ms; }
+    .btn-logout:hover { background: #dc2626; transform: translateY(-2px); }
+
+    /* Sections */
+    .section { display: none; animation: fadeIn 300ms ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-title { font-size: 28px; font-weight: 700; margin-bottom: 24px; color: var(--primary); }
+
+    /* Cards Grid */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); padding: 24px; border-radius: 10px; box-shadow: var(--shadow); transition: all 200ms; border-left: 4px solid var(--accent); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(6,182,212,0.2); }
+    .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--primary); }
+    .card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+    .card-meta { font-size: 12px; color: var(--accent); margin-top: 12px; }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-box { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); padding: 20px; border-radius: 10px; text-align: center; color: white; }
+    .stat-box h4 { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+    .stat-box p { font-size: 13px; opacity: 0.9; }
+
+    /* Timetable */
+    .timetable { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .timetable th { background: var(--surface-light); padding: 12px; text-align: left; font-weight: 600; color: var(--primary); }
+    .timetable td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .timetable tr:hover { background: rgba(37,99,235,0.1); }
+
+    /* Assignments */
+    .assignment-item { background: var(--surface); padding: 16px; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid var(--accent); }
+    .assignment-item h4 { color: var(--primary); margin-bottom: 6px; }
+    .assignment-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-light); }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .badge-pending { background: rgba(249,115,22,0.2); color: #fb923c; }
+    .badge-submitted { background: rgba(59,130,246,0.2); color: #60a5fa; }
+    .badge-graded { background: rgba(16,185,129,0.2); color: #34d399; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .dashboard-wrapper { grid-template-columns: 1fr; }
+      .sidebar { height: auto; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar { flex-direction: column; gap: 12px; }
+      .sidebar-nav { display: flex; overflow-x: auto; padding: 0 8px; }
+      .nav-item { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1><i class="fas fa-brain"></i> EduSense</h1>
+        <p>Student Dashboard</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" onclick="switchSection('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a class="nav-item" onclick="switchSection('timetable')"><i class="fas fa-calendar"></i> Timetable</a>
+        <a class="nav-item" onclick="switchSection('assignments')"><i class="fas fa-tasks"></i> Assignments</a>
+        <a class="nav-item" onclick="switchSection('grades')"><i class="fas fa-star"></i> Grades</a>
+        <a class="nav-item" onclick="switchSection('subjects')"><i class="fas fa-book"></i> Subjects</a>
+        <a class="nav-item" onclick="switchSection('profile')"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <h2>Welcome to EduSense! 👋</h2>
+        <div class="user-info">
+          {% if is_authenticated %}
+            <span>{{ username }}</span>
+            <a href="{% url 'logout' %}" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          {% else %}
+            <span>Guest User</span>
+            <a href="{% url 'login' %}" class="btn-logout" style="background: var(--primary);"><i class="fas fa-sign-in-alt"></i> Login</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <section class="section active" id="section-dashboard">
+        <h1 class="section-title">📊 Dashboard</h1>
+        
+        <div class="stats-grid">
+          <div class="stat-box">
+            <h4>6</h4>
+            <p>Subjects</p>
+          </div>
+          <div class="stat-box">
+            <h4>15</h4>
+            <p>Assignments</p>
+          </div>
+          <div class="stat-box">
+            <h4>8.5</h4>
+            <p>GPA</p>
+          </div>
+          <div class="stat-box">
+            <h4>92%</h4>
+            <p>Attendance</p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card">
+            <h3>📚 Active Courses</h3>
+            <p>You are enrolled in 6 subjects this semester with a combined credit of 18 hours.</p>
+            <div class="card-meta">Mathematics, Physics, Chemistry, English, History, Computer Science</div>
+          </div>
+          <div class="card">
+            <h3>📝 Recent Assignments</h3>
+            <p>You have 3 pending assignments due this week. Stay on track with deadlines!</p>
+            <div class="card-meta">Due: Today, Tomorrow, Friday</div>
+          </div>
+          <div class="card">
+            <h3>⭐ Grade Summary</h3>
+            <p>Your current GPA is 8.5/10 with an average of A across all subjects.</p>
+            <div class="card-meta">Last updated: Today</div>
+          </div>
+          <div class="card">
+            <h3>📅 Next Class</h3>
+            <p>Mathematics class at 10:00 AM in Room 101.</p>
+            <div class="card-meta">Tomorrow Morning</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timetable Section -->
+      <section class="section" id="section-timetable">
+        <h1 class="section-title">📅 Timetable</h1>
+        
+        <table class="timetable">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Subject</th>
+              <th>Time</th>
+              <th>Room</th>
+              <th>Teacher</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monday</td>
+              <td>Mathematics</td>
+              <td>10:00 - 11:30</td>
+              <td>Room 101</td>
+              <td>Dr. Smith</td>
+            </tr>
+            <tr>
+              <td>Monday</td>
+              <td>Physics</td>
+              <td>12:00 - 1:30 PM</td>
+              <td>Lab 201</td>
+              <td>Prof. Johnson</td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td>Chemistry</td>
+              <td>10:00 - 11:30</td>
+              <td>Lab 202</td>
+              <td>Dr. Williams</td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td>English</td>
+              <td>2:00 - 3:30 PM</td>
+              <td>Room 105</td>
+              <td>Ms. Brown</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td>History</td>
+              <td>10:00 - 11:30</td>
+              <td>Room 103</td>
+              <td>Prof. Davis</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td>Computer Science</td>
+              <td>2:00 - 3:30 PM</td>
+              <td>Lab 203</td>
+              <td>Mr. Wilson</td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td>Mathematics</td>
+              <td>10:00 - 11:30</td>
+              <td>Room 101</td>
+              <td>Dr. Smith</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>Physics</td>
+              <td>10:00 - 11:30</td>
+              <td>Lab 201</td>
+              <td>Prof. Johnson</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Assignments Section -->
+      <section class="section" id="section-assignments">
+        <h1 class="section-title">✅ Assignments</h1>
+        
+        <div class="assignment-item">
+          <h4>Linear Algebra Problem Set</h4>
+          <p>Solve 20 problems on matrices and determinants. Submit as PDF.</p>
+          <div class="assignment-meta">
+            <span>📚 Mathematics</span>
+            <div>
+              <span class="badge badge-pending">Pending</span>
+              <span style="color: var(--text-light);">Due: Today</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="assignment-item">
+          <h4>Physics Lab Report</h4>
+          <p>Write a comprehensive lab report on the pendulum experiment including calculations and graphs.</p>
+          <div class="assignment-meta">
+            <span>🔬 Physics</span>
+            <div>
+              <span class="badge badge-pending">Pending</span>
+              <span style="color: var(--text-light);">Due: Tomorrow</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="assignment-item">
+          <h4>Chemical Reactions Essay</h4>
+          <p>Essay on types of chemical reactions with real-world examples (2000 words minimum).</p>
+          <div class="assignment-meta">
+            <span>⚗️ Chemistry</span>
+            <div>
+              <span class="badge badge-pending">Pending</span>
+              <span style="color: var(--text-light);">Due: Friday</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="assignment-item">
+          <h4>Shakespeare Literature Analysis</h4>
+          <p>Analyze themes in Romeo and Juliet with critical perspectives.</p>
+          <div class="assignment-meta">
+            <span>📖 English</span>
+            <div>
+              <span class="badge badge-submitted">Submitted</span>
+              <span style="color: var(--text-light);">Submitted: 2 days ago</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="assignment-item">
+          <h4>World War II Essay</h4>
+          <p>Causes, course, and consequences of World War II (1500 words).</p>
+          <div class="assignment-meta">
+            <span>🏛️ History</span>
+            <div>
+              <span class="badge badge-graded">Graded</span>
+              <span style="color: var(--text-light);">Grade: A (95/100)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="assignment-item">
+          <h4>Python GUI Project</h4>
+          <p>Create a calculator application using Python Tkinter with minimum 10 features.</p>
+          <div class="assignment-meta">
+            <span>💻 Computer Science</span>
+            <div>
+              <span class="badge badge-graded">Graded</span>
+              <span style="color: var(--text-light);">Grade: A+ (98/100)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grades Section -->
+      <section class="section" id="section-grades">
+        <h1 class="section-title">⭐ Grades</h1>
+        
+        <table class="timetable">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Assessment</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mathematics</td>
+              <td>Midterm Exam</td>
+              <td>92/100</td>
+              <td><span class="badge badge-graded">A</span></td>
+              <td>Dec 10, 2024</td>
+            </tr>
+            <tr>
+              <td>Physics</td>
+              <td>Practical Lab</td>
+              <td>88/100</td>
+              <td><span class="badge badge-graded">A-</span></td>
+              <td>Dec 12, 2024</td>
+            </tr>
+            <tr>
+              <td>Chemistry</td>
+              <td>Quiz 1</td>
+              <td>85/100</td>
+              <td><span class="badge badge-graded">B+</span></td>
+              <td>Dec 08, 2024</td>
+            </tr>
+            <tr>
+              <td>English</td>
+              <td>Essay Assignment</td>
+              <td>95/100</td>
+              <td><span class="badge badge-graded">A</span></td>
+              <td>Dec 11, 2024</td>
+            </tr>
+            <tr>
+              <td>History</td>
+              <td>Project Presentation</td>
+              <td>90/100</td>
+              <td><span class="badge badge-graded">A</span></td>
+              <td>Dec 09, 2024</td>
+            </tr>
+            <tr>
+              <td>Computer Science</td>
+              <td>Programming Assignment</td>
+              <td>98/100</td>
+              <td><span class="badge badge-graded">A+</span></td>
+              <td>Dec 13, 2024</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Subjects Section -->
+      <section class="section" id="section-subjects">
+        <h1 class="section-title">📚 Subjects</h1>
+        
+        <div class="cards-grid">
+          <div class="card">
+            <h3>📐 Mathematics</h3>
+            <p>Advanced calculus, linear algebra, and differential equations.</p>
+            <div class="card-meta">Instructor: Dr. Smith | Credits: 3 | GPA: 8.8</div>
+          </div>
+          <div class="card">
+            <h3>⚛️ Physics</h3>
+            <p>Classical mechanics, electricity, magnetism, and waves.</p>
+            <div class="card-meta">Instructor: Prof. Johnson | Credits: 4 | GPA: 8.4</div>
+          </div>
+          <div class="card">
+            <h3>⚗️ Chemistry</h3>
+            <p>Organic chemistry, inorganic chemistry, and chemical kinetics.</p>
+            <div class="card-meta">Instructor: Dr. Williams | Credits: 3 | GPA: 8.2</div>
+          </div>
+          <div class="card">
+            <h3>📖 English</h3>
+            <p>Literature, composition, and critical writing skills.</p>
+            <div class="card-meta">Instructor: Ms. Brown | Credits: 3 | GPA: 8.9</div>
+          </div>
+          <div class="card">
+            <h3>🏛️ History</h3>
+            <p>World history, modern history, and historical analysis.</p>
+            <div class="card-meta">Instructor: Prof. Davis | Credits: 3 | GPA: 8.6</div>
+          </div>
+          <div class="card">
+            <h3>💻 Computer Science</h3>
+            <p>Programming, data structures, algorithms, and databases.</p>
+            <div class="card-meta">Instructor: Mr. Wilson | Credits: 4 | GPA: 9.2</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Section -->
+      <section class="section" id="section-profile">
+        <h1 class="section-title">👤 Profile</h1>
+        
+        <div class="cards-grid">
+          <div class="card" style="grid-column: 1 / -1;">
+            <h3>Student Information</h3>
+            <table style="width: 100%; margin-top: 16px;">
+              <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Name:</strong></td>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">{% if is_authenticated %}{{ username }}{% else %}John Doe{% endif %}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Email:</strong></td>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">student@edusense.com</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Student ID:</strong></td>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">STU-2024-001</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Current GPA:</strong></td>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">8.5/10.0</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Semester:</strong></td>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">Fall 2024</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Program:</strong></td>
+                <td style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">Bachelor of Science</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0;"><strong>Enrollment Date:</strong></td>
+                <td style="padding: 8px 0;">Jan 15, 2024</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function switchSection(sectionName) {
+      // Hide all sections
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(s => s.classList.remove('active'));
+
+      // Remove active class from all nav items
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => item.classList.remove('active'));
+
+      // Show selected section
+      const targetSection = document.getElementById(`section-${sectionName}`);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      // Add active class to clicked nav item
+      event.target.closest('.nav-item').classList.add('active');
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      if (e.altKey) {
+        switch(e.key) {
+          case 'd': switchSection('dashboard'); break;
+          case 't': switchSection('timetable'); break;
+          case 'a': switchSection('assignments'); break;
+          case 'g': switchSection('grades'); break;
+          case 's': switchSection('subjects'); break;
+          case 'p': switchSection('profile'); break;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

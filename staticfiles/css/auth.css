@@ -1,0 +1,62 @@
+/* Professional neutral auth theme used by student/teacher/admin registration & login */
+
+:root{
+  --bg-outer: #f4f7fb;
+  --bg-inner: #ffffff;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --primary: #2563eb;   /* professional blue */
+  --primary-600:#1e40af;
+  --accent: #4fd1c5;    /* soft teal accent */
+  --text: #0f172a;
+  --shadow: 0 10px 30px rgba(16,24,40,0.06);
+  --border: #e6eef8;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg-outer) 0%, #eef5fb 100%);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* header */
+.auth-header{
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+.auth-container{max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:18px;color:var(--primary);margin:0;font-weight:700}
+.auth-nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid transparent}
+.btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-600));color:#fff;padding:10px 14px;border-radius:8px;border:none;text-decoration:none}
+
+/* auth card */
+.auth-page{display:flex;align-items:center;justify-content:center;padding:48px 20px}
+.auth-card{background:var(--card-bg);padding:28px;border-radius:12px;max-width:520px;width:100%;box-shadow:var(--shadow);border:1px solid var(--border)}
+.auth-brand{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
+.auth-brand i{font-size:36px;color:var(--primary);margin-bottom:8px}
+.auth-brand h2{margin:0;font-size:22px}
+.muted{color:var(--muted);font-size:14px}
+
+/* form */
+.form-group{margin-bottom:12px}
+.form-group label{display:block;margin-bottom:6px;color:var(--muted);font-size:13px}
+.form-group input, .form-group select, .form-group textarea{
+  width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);
+  font-size:14px;
+}
+.form-actions{display:flex;gap:10px;align-items:center;margin-top:12px}
+.form-error{background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;margin-bottom:12px;font-size:14px}
+.auth-foot{margin-top:12px;text-align:center;color:var(--muted);font-size:13px}
+.auth-footer{padding:18px 0;text-align:center;color:var(--muted)}
+
+/* responsive */
+@media(max-width:720px){
+  .auth-page{padding:24px}
+  .auth-card{padding:20px}
+}

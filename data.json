@@ -1,0 +1,142 @@
+{
+  "courses": [
+    {
+      "id": "MATH101",
+      "name": "Mathematics - Advanced Algebra",
+      "teacher": "teacher@edusense.test",
+      "credits": 3,
+      "students": 25
+    },
+    {
+      "id": "ENG102",
+      "name": "English Literature",
+      "teacher": "teacher@edusense.test",
+      "credits": 3,
+      "students": 30
+    },
+    {
+      "id": "SCI103",
+      "name": "Physics Fundamentals",
+      "teacher": "demo.teacher@edusense.test",
+      "credits": 4,
+      "students": 22
+    },
+    {
+      "id": "CS104",
+      "name": "Computer Science Intro",
+      "teacher": "cs.teacher@edusense.test",
+      "credits": 3,
+      "students": 28
+    }
+  ],
+  "assignments": [
+    {
+      "id": "ASSIGN001",
+      "title": "Quadratic Equations",
+      "course": "MATH101",
+      "dueDate": "2025-12-15",
+      "description": "Solve 15 quadratic equations using multiple methods",
+      "totalPoints": 50
+    },
+    {
+      "id": "ASSIGN002",
+      "title": "Shakespeare Analysis",
+      "course": "ENG102",
+      "dueDate": "2025-12-18",
+      "description": "Write a 2000-word essay on Hamlet's character",
+      "totalPoints": 100
+    },
+    {
+      "id": "ASSIGN003",
+      "title": "Force and Motion Lab",
+      "course": "SCI103",
+      "dueDate": "2025-12-20",
+      "description": "Conduct experiments and document findings on Newton's laws",
+      "totalPoints": 75
+    },
+    {
+      "id": "ASSIGN004",
+      "title": "Python Programming Project",
+      "course": "CS104",
+      "dueDate": "2025-12-22",
+      "description": "Build a calculator app with OOP principles",
+      "totalPoints": 100
+    }
+  ],
+  "studentGrades": [
+    {
+      "studentEmail": "student@edusense.test",
+      "courseId": "MATH101",
+      "assignmentId": "ASSIGN001",
+      "score": 45,
+      "submittedDate": "2025-12-10",
+      "status": "submitted"
+    },
+    {
+      "studentEmail": "student@edusense.test",
+      "courseId": "ENG102",
+      "assignmentId": "ASSIGN002",
+      "score": 85,
+      "submittedDate": "2025-12-17",
+      "status": "submitted"
+    },
+    {
+      "studentEmail": "john.doe@edusense.test",
+      "courseId": "CS104",
+      "assignmentId": "ASSIGN004",
+      "score": 92,
+      "submittedDate": "2025-12-21",
+      "status": "submitted"
+    }
+  ],
+  "students": [
+    {
+      "id": "STU001",
+      "email": "student@edusense.test",
+      "name": "Alex Johnson",
+      "enrolledCourses": ["MATH101", "ENG102"],
+      "gpa": 3.8,
+      "registrationDate": "2025-01-15"
+    },
+    {
+      "id": "STU002",
+      "email": "john.doe@edusense.test",
+      "name": "John Doe",
+      "enrolledCourses": ["CS104", "SCI103"],
+      "gpa": 3.6,
+      "registrationDate": "2025-01-20"
+    },
+    {
+      "id": "STU003",
+      "email": "jane.smith@edusense.test",
+      "name": "Jane Smith",
+      "enrolledCourses": ["MATH101", "ENG102", "SCI103"],
+      "gpa": 3.9,
+      "registrationDate": "2025-01-18"
+    }
+  ],
+  "systemStats": {
+    "totalStudents": 150,
+    "totalTeachers": 12,
+    "totalCourses": 24,
+    "averageGPA": 3.7,
+    "enrollmentGrowth": "+23%",
+    "systemUptime": "99.8%"
+  },
+  "announcements": [
+    {
+      "id": "ANN001",
+      "title": "Winter Break Schedule",
+      "message": "Winter break begins December 20. Classes resume January 5.",
+      "date": "2025-12-05",
+      "priority": "high"
+    },
+    {
+      "id": "ANN002",
+      "title": "Platform Maintenance",
+      "message": "Scheduled maintenance on December 25 from 2-4 AM EST.",
+      "date": "2025-12-08",
+      "priority": "medium"
+    }
+  ]
+}

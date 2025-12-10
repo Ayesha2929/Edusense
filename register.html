@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Register — EduSense</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card animate-scaleUp">
+      <div class="auth-brand">
+        <i class="fas fa-brain"></i>
+        <h2>Create your EduSense account</h2>
+        <p class="muted">Get AI-powered insights and track academic progress.</p>
+      </div>
+
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@university.edu" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Choose a strong password" required>
+        </div>
+        <div class="form-group">
+          <label for="confirm">Confirm Password</label>
+          <input id="confirm" name="confirm" type="password" placeholder="Repeat password" required>
+        </div>
+
+        <div id="registerError" class="form-error" style="display:none;"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Create Account</button>
+          <a class="btn-secondary" href="login.html">Already have an account?</a>
+        </div>
+
+        <div class="auth-foot">
+          <a href="landing.html">Back to EduSense</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    (function(){
+      const form = document.getElementById('registerForm');
+      const errorEl = document.getElementById('registerError');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim().toLowerCase();
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm').value;
+
+        if(password.length < 6){
+          errorEl.style.display='block';
+          errorEl.textContent = 'Password must be at least 6 characters.';
+          return;
+        }
+        if(password !== confirm){
+          errorEl.style.display='block';
+          errorEl.textContent = 'Passwords do not match.';
+          return;
+        }
+
+        const res = registerUser(name, email, password);
+        if(!res || !res.ok){
+          errorEl.style.display='block';
+          errorEl.textContent = (res && res.msg) ? res.msg : 'An account with this email already exists.';
+          return;
+        }
+        // on success redirect to app
+        window.location.href = 'index.html';
+      });
+    })();
+  </script>
+</body>
+</html>

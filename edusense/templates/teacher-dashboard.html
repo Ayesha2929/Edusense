@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EduSense — Teacher Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/teacher.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1><i class="fas fa-chalkboard-user"></i> EduSense</h1>
+        <p>Teacher Dashboard</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" onclick="switchSection('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a class="nav-item" onclick="switchSection('classes')"><i class="fas fa-users"></i> My Classes</a>
+        <a class="nav-item" onclick="switchSection('grades')"><i class="fas fa-star"></i> Grade Book</a>
+        <a class="nav-item" onclick="switchSection('assignments')"><i class="fas fa-tasks"></i> Assignments</a>
+        <a class="nav-item" onclick="switchSection('students')"><i class="fas fa-graduation-cap"></i> Students</a>
+        <a class="nav-item" onclick="switchSection('profile')"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <h2>Welcome, {% if username %}{{ username }}{% else %}Teacher{% endif %}!</h2>
+        <div class="user-info">
+          <span>{{ username }}</span>
+          <a href="{% url 'logout' %}" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+
+      <section class="section active" id="section-dashboard">
+        <h1 class="section-title">📊 Dashboard</h1>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>📚 Active Classes</h3>
+            <p>You are teaching classes this semester. Manage roster and assignments here.</p>
+          </div>
+          <div class="card">
+            <h3>📝 Pending Grading</h3>
+            <p>There are assignments awaiting grading. Click Assignments to view submissions.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-classes">
+        <h1 class="section-title">👥 My Classes</h1>
+        <div class="cards-grid">
+          <div class="card"><h3>Mathematics 101</h3><p>35 Students - MWF 10:00 AM</p></div>
+          <div class="card"><h3>Calculus 1</h3><p>32 Students - TTh 2:00 PM</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="section-grades">
+        <h1 class="section-title">⭐ Grade Book</h1>
+        <p class="muted">Open a class to view students and assign grades.</p>
+      </section>
+
+      <section class="section" id="section-assignments">
+        <h1 class="section-title">📝 Assignments</h1>
+        <p class="muted">Create and manage assignments for your classes.</p>
+      </section>
+
+      <section class="section" id="section-students">
+        <h1 class="section-title">🎓 Students</h1>
+        <p class="muted">View students in your classes and contact them.</p>
+      </section>
+
+      <section class="section" id="section-profile">
+        <h1 class="section-title">👤 Profile</h1>
+        <div class="card">
+          <h3>Teacher Information</h3>
+          <table style="margin-top:12px;">
+            <tr><td><strong>Name:</strong></td><td>{% if username %}{{ username }}{% else %}Demo Teacher{% endif %}</td></tr>
+            <tr><td><strong>Email:</strong></td><td>teacher@edusense.test</td></tr>
+            <tr><td><strong>Department:</strong></td><td>Mathematics</td></tr>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function switchSection(sectionName){
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      const target = document.getElementById('section-'+sectionName);
+      if(target) target.classList.add('active');
+      event.target.closest('.nav-item').classList.add('active');
+    }
+  </script>
+</body>
+</html>

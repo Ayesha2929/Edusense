@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Teacher Login — EduSense</title>
+    <!-- relative path so opening the file directly applies the same dark CSS -->
+    <link rel="stylesheet" href="edusense/static/css/teacher.css">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="auth-header">
+        <div class="auth-container">
+            <div class="brand">
+                <i class="fas fa-chalkboard-user"></i>
+                <h1>EduSense Teacher</h1>
+            </div>
+            <nav class="auth-nav">
+                <a class="btn-secondary" href="{% url 'landing' %}">Back</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card animate-scaleUp">
+            <div class="auth-brand">
+                <i class="fas fa-chalkboard-user"></i>
+                <h2>Teacher Portal</h2>
+                <p class="muted">Access your classroom dashboard</p>
+            </div>
+
+            {% if error %}
+              <div class="form-error">{{ error }}</div>
+            {% endif %}
+
+            <form id="teacherLoginForm" method="post" action="{% url 'teacher_login' %}" class="auth-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="your@school.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="••••••••" required>
+                </div>
+
+                <div id="loginError" class="form-error" style="display:none;"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Sign In</button>
+                    <a class="btn-secondary" href="{% url 'teacher_register' %}">Create account</a>
+                </div>
+
+                <div class="auth-foot">
+                    <p style="margin:0; font-size:12px; color:var(--text-secondary);">Demo: teacher@edusense.test / teacher123</p>
+                    <a href="{% url 'landing' %}">Back to EduSense</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="auth-footer">
+        <div class="auth-container">
+            <p>&copy; <span id="year"></span> EduSense — Teacher Portal</p>
+            <nav>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="{% url 'admin_login' %}">Admin Login</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script>
+        (function(){
+            // client-side demo helpers (keeps previous demo behavior)
+            const form = document.getElementById('teacherLoginForm');
+            const errorEl = document.getElementById('loginError');
+
+            // If server-side auth is used, form will POST and redirect on success.
+            // The client-side demo fallback only runs if JS intercepts submission and server isn't present.
+            form.addEventListener('submit', function(e){
+                // Do not intercept if method is POST and server will handle auth.
+                // Optionally uncomment to enable client-side demo auth:
+                /*
+                e.preventDefault();
+                const email = document.getElementById('email').value.trim().toLowerCase();
+                const password = document.getElementById('password').value;
+
+                const res = loginTeacher(email, password); // assumes auth.js provides loginTeacher
+                if(!res || !res.ok){
+                    errorEl.style.display='block';
+                    errorEl.textContent = (res && res.msg) ? res.msg : 'Invalid credentials. Try: teacher@edusense.test / teacher123';
+                    return;
+                }
+                // success -> redirect to teacher dashboard
+                window.location.href = '{% url "teacher_dashboard" %}';
+                */
+            });
+
+            // set current year
+            const y = document.getElementById('year');
+            if(y) y.textContent = new Date().getFullYear();
+        })();
+    </script>
+</body>
+</html>

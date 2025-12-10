@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - EduSense</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="teacher.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="teacher-container">
+        <!-- Sidebar Navigation -->
+        <aside class="teacher-sidebar">
+            <div class="teacher-logo">
+                <i class="fas fa-chalkboard-user"></i>
+                <h1>EduSense Teacher</h1>
+            </div>
+            <nav class="teacher-nav">
+                <a href="#overview" class="nav-item active" data-module="overview">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#marks" class="nav-item" data-module="marks">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload Marks</span>
+                </a>
+                <a href="#students" class="nav-item" data-module="students">
+                    <i class="fas fa-users"></i>
+                    <span>Students</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-module="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#insights" class="nav-item" data-module="insights">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Insights</span>
+                </a>
+                <a href="#settings" class="nav-item" data-module="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="teacher-main">
+            <!-- Header -->
+            <header class="teacher-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students...">
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="Teacher" class="avatar">
+                        <span id="currentUserName">Dr. Smith</span>
+                        <button class="btn-ghost" id="logoutBtn" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Module Container -->
+            <div class="module-container">
+                <!-- Overview Module -->
+                <div id="overview" class="module active">
+                    <div class="overview-grid">
+                        <!-- Stats Cards -->
+                        <div class="stats-row">
+                            <div class="stat-card card-blue">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Total Students</h3>
+                                    <p class="stat-number" id="totalStudents">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card card-green">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Average Score</h3>
+                                    <p class="stat-number" id="avgScore">--</p>
+                                </div>
+                            </div>
+                            <div class="stat-card card-orange">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>At-Risk Students</h3>
+                                    <p class="stat-number" id="atRiskCount">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card card-purple">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Top Performers</h3>
+                                    <p class="stat-number" id="topPerformers">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Distribution Chart -->
+                        <div class="section-card wide">
+                            <div class="section-header">
+                                <h3><i class="fas fa-chart-bar"></i> Class Performance Distribution</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-bar" id="performanceChart">
+                                    <div class="bar-item">
+                                        <div class="bar" style="height: 15%; --color: var(--danger-color);"></div>
+                                        <span>0-20</span>
+                                    </div>
+                                    <div class="bar-item">
+                                        <div class="bar" style="height: 20%; --color: var(--warning-color);"></div>
+                                        <span>20-40</span>
+                                    </div>
+                                    <div class="bar-item">
+                                        <div class="bar" style="height: 35%; --color: var(--info-color);"></div>
+                                        <span>40-60</span>
+                                    </div>
+                                    <div class="bar-item">
+                                        <div class="bar" style="height: 45%; --color: var(--success-color);"></div>
+                                        <span>60-80</span>
+                                    </div>
+                                    <div class="bar-item">
+                                        <div class="bar" style="height: 25%; --color: var(--primary-color);"></div>
+                                        <span>80-100</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Performance -->
+                        <div class="section-card">
+                            <div class="section-header">
+                                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                            </div>
+                            <div class="activity-list" id="recentActivity">
+                                <p class="empty-state">No recent activity. Upload marks to get started.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Marks Module -->
+                <div id="marks" class="module">
+                    <div class="marks-container">
+                        <div class="section-header">
+                            <h3><i class="fas fa-upload"></i> Upload Student Marks</h3>
+                            <p class="section-subtitle">Add or update marks for your students</p>
+                        </div>
+
+                        <div class="upload-area">
+                            <div class="tabs">
+                                <button class="tab-btn active" data-tab="manual">Manual Entry</button>
+                                <button class="tab-btn" data-tab="bulk">Bulk Upload (CSV)</button>
+                            </div>
+
+                            <!-- Manual Entry Tab -->
+                            <div id="manual-tab" class="tab-content active">
+                                <form id="manualMarksForm" class="marks-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="studentSelect">Student</label>
+                                            <select id="studentSelect" required>
+                                                <option value="">Select a student...</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="subject">Subject</label>
+                                            <input type="text" id="subject" placeholder="e.g., Mathematics" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="marks">Marks Obtained</label>
+                                            <input type="number" id="marks" min="0" max="100" placeholder="0-100" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="totalMarks">Total Marks</label>
+                                            <input type="number" id="totalMarks" min="1" value="100" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="assessmentType">Assessment Type</label>
+                                            <select id="assessmentType" required>
+                                                <option value="quiz">Quiz</option>
+                                                <option value="midterm">Midterm Exam</option>
+                                                <option value="final">Final Exam</option>
+                                                <option value="assignment">Assignment</option>
+                                                <option value="project">Project</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="date">Date</label>
+                                            <input type="date" id="date" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="remarks">Remarks (Optional)</label>
+                                        <textarea id="remarks" placeholder="Add any comments about this assessment..." rows="3"></textarea>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn-primary">
+                                            <i class="fas fa-check"></i> Save Marks
+                                        </button>
+                                        <button type="reset" class="btn-secondary">Clear</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Bulk Upload Tab -->
+                            <div id="bulk-tab" class="tab-content">
+                                <div class="bulk-upload">
+                                    <div class="upload-box" id="uploadBox">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <h4>Drag and drop CSV file here</h4>
+                                        <p>or <a href="#" id="browseLink">browse</a> your computer</p>
+                                        <input type="file" id="csvFile" accept=".csv" style="display:none;">
+                                    </div>
+                                    <div id="csvPreview" style="display:none;">
+                                        <h4>Preview</h4>
+                                        <table class="preview-table">
+                                            <thead id="csvHead"></thead>
+                                            <tbody id="csvBody"></tbody>
+                                        </table>
+                                        <div class="upload-actions">
+                                            <button type="button" class="btn-primary" id="confirmUpload">
+                                                <i class="fas fa-check"></i> Confirm & Upload
+                                            </button>
+                                            <button type="button" class="btn-secondary" id="cancelUpload">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="helper-text">CSV Format: Student Name, Subject, Marks, Total Marks, Assessment Type, Date, Remarks</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Module -->
+                <div id="students" class="module">
+                    <div class="students-container">
+                        <div class="section-header">
+                            <h3><i class="fas fa-users"></i> Student Performance</h3>
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="at-risk">At-Risk</button>
+                                <button class="filter-btn" data-filter="top">Top Performers</button>
+                            </div>
+                        </div>
+
+                        <div class="students-list" id="studentsList">
+                            <p class="empty-state">No students yet. Upload marks to see student performance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Module -->
+                <div id="analytics" class="module">
+                    <div class="analytics-container">
+                        <div class="section-header">
+                            <h3><i class="fas fa-chart-bar"></i> Detailed Analytics</h3>
+                        </div>
+
+                        <div class="analytics-grid">
+                            <!-- Subject Performance -->
+                            <div class="analytics-card">
+                                <h4>Subject-wise Average</h4>
+                                <div class="subject-stats" id="subjectStats">
+                                    <p class="empty-state">Upload marks to see subject analytics.</p>
+                                </div>
+                            </div>
+
+                            <!-- Performance Trends -->
+                            <div class="analytics-card">
+                                <h4>Assessment Type Distribution</h4>
+                                <div class="assessment-stats" id="assessmentStats">
+                                    <p class="empty-state">Upload marks to see assessment data.</p>
+                                </div>
+                            </div>
+
+                            <!-- Student Comparison -->
+                            <div class="analytics-card wide">
+                                <h4>Top & Bottom Performers</h4>
+                                <div class="comparison-stats" id="comparisonStats">
+                                    <p class="empty-state">Upload marks to see comparisons.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insights Module -->
+                <div id="insights" class="module">
+                    <div class="insights-container">
+                        <div class="section-header">
+                            <h3><i class="fas fa-lightbulb"></i> AI-Powered Insights & Recommendations</h3>
+                        </div>
+
+                        <div class="insights-grid" id="insightsGrid">
+                            <div class="insight-card">
+                                <div class="insight-icon warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <h4>Class Performance</h4>
+                                <p>Upload student marks to receive personalized insights about class performance patterns.</p>
+                            </div>
+                            <div class="insight-card">
+                                <div class="insight-icon info">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <h4>Individual Recommendations</h4>
+                                <p>Personalized intervention suggestions for at-risk students will appear here.</p>
+                            </div>
+                            <div class="insight-card">
+                                <div class="insight-icon success">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h4>Excellence Recognition</h4>
+                                <p>Celebrate top performers and identify subjects where your class excels.</p>
+                            </div>
+                        </div>
+
+                        <div class="insights-list" id="insightsList" style="margin-top:20px;">
+                            <!-- Dynamic insights will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Module -->
+                <div id="settings" class="module">
+                    <div class="settings-container">
+                        <div class="section-header">
+                            <h3><i class="fas fa-cog"></i> Teacher Settings</h3>
+                        </div>
+
+                        <div class="settings-form">
+                            <div class="setting-group">
+                                <h4>Profile Information</h4>
+                                <div class="setting-item">
+                                    <label>Name</label>
+                                    <input type="text" id="teacherName" placeholder="Your name">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Email</label>
+                                    <input type="email" id="teacherEmail" placeholder="your@email.com">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Subject(s) Taught</label>
+                                    <input type="text" id="subjectsTaught" placeholder="Mathematics, Physics, etc.">
+                                </div>
+                            </div>
+
+                            <div class="setting-group">
+                                <h4>Preferences</h4>
+                                <div class="setting-item">
+                                    <span>Email Notifications</span>
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <span>At-Risk Alerts</span>
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <span>Performance Reports</span>
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="setting-actions">
+                                <button class="btn-primary">Save Settings</button>
+                                <button class="btn-secondary">Export Data</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="auth.js"></script>
+    <script src="data-manager.js"></script>
+    <script src="api-client.js"></script>
+    <script src="api-adapter.js"></script>
+    <script>
+      // enforce authentication and populate header user info
+      try{
+        ensureTeacherAuth();
+      }catch(e){
+        // if auth.js not loaded or ensureTeacherAuth missing, fail gracefully
+        console.warn('Teacher auth helpers not available', e);
+      }
+      (function(){
+        try{
+          const teacher = currentTeacher && currentTeacher();
+          if(teacher){
+            const nameEl = document.getElementById('currentUserName');
+            if(nameEl) nameEl.textContent = teacher.name;
+            const avatar = document.querySelector('.user-profile .avatar');
+            if(avatar) avatar.src = 'https://via.placeholder.com/40?text=' + encodeURIComponent((teacher.name||'').split(' ').map(s=>s[0]).join(''));
+          }
+          const logoutBtn = document.getElementById('logoutBtn');
+          if(logoutBtn) logoutBtn.addEventListener('click', () => { try{ logoutTeacher(); }catch(e){ localStorage.removeItem('edusense_teacher_auth'); window.location.href='teacher-login.html'; } });
+        }catch(e){ console.warn('Teacher auth init failed', e); }
+      })();
+    </script>
+    <script src="teacher.js"></script>
+</body>
+</html>
